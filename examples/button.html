@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greco UI - Ejemplos de Botones</title>
+    
+    <!-- Importar la librería compilada -->
+    <link rel="stylesheet" href="../dist/greco-ui.css">
+    
+    <!-- Fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Greco UI</h1>
+            <p class="text-gray-600">Librería de Componentes - Demostración de Botones</p>
+        </header>
+
+        <!-- Botones Principales -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6">Botones Principales</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm border">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <button class="btn btn-primary">¡Transportar bienes!</button>
+                    <button class="btn btn-secondary">Botón Secundario</button>
+                    <button class="btn btn-outline">Botón Outline</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tamaños de Botones -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6">Tamaños</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm border">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <button class="btn btn-primary btn-sm">Pequeño</button>
+                    <button class="btn btn-primary btn-md">Mediano (por defecto)</button>
+                    <button class="btn btn-primary btn-lg">Grande</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estados de Botones -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6">Estados</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm border">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <button class="btn btn-primary">Normal</button>
+                    <button class="btn btn-primary btn-loading">Cargando</button>
+                    <button class="btn btn-primary" disabled>Deshabilitado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botón de Ancho Completo -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6">Ancho Completo</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm border">
+                <button class="btn btn-primary btn-full">¡Transportar todos los bienes!</button>
+            </div>
+        </section>
+
+        <!-- Ejemplo de Uso en Formulario -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6">Ejemplo en Formulario</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm border">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Nombre del producto
+                        </label>
+                        <input 
+                            type="text" 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-greco-500 focus:border-transparent"
+                            placeholder="Ingresa el nombre del producto"
+                        >
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                        <button type="button" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Código de Ejemplo -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6">Código de Ejemplo</h2>
+            <div class="bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto">
+                <pre><code>&lt;!-- Botón principal --&gt;
+&lt;button class="btn btn-primary"&gt;¡Transportar bienes!&lt;/button&gt;
+
+&lt;!-- Botón secundario --&gt;
+&lt;button class="btn btn-secondary"&gt;Cancelar&lt;/button&gt;
+
+&lt;!-- Botón outline --&gt;
+&lt;button class="btn btn-outline"&gt;Ver más&lt;/button&gt;
+
+&lt;!-- Botón grande --&gt;
+&lt;button class="btn btn-primary btn-lg"&gt;Botón Grande&lt;/button&gt;
+
+&lt;!-- Botón de ancho completo --&gt;
+&lt;button class="btn btn-primary btn-full"&gt;Ancho Completo&lt;/button&gt;
+
+&lt;!-- Botón con estado de carga --&gt;
+&lt;button class="btn btn-primary btn-loading"&gt;Cargando...&lt;/button&gt;</code></pre>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm">
+            <p>Greco UI v1.0.0 - Sistema de Componentes</p>
+        </footer>
+    </div>
+
+    <!-- Script para demostrar interacciones -->
+    <script>
+        // Ejemplo de manejo de estado de carga
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingBtn = document.querySelector('.btn-loading');
+            if (loadingBtn) {
+                loadingBtn.addEventListener('click', function() {
+                    this.textContent = 'Procesando...';
+                    setTimeout(() => {
+                        this.textContent = 'Completado';
+                        this.classList.remove('btn-loading');
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

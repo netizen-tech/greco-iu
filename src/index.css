@@ -1,0 +1,41 @@
+/**
+ * Greco UI - Librería de Componentes
+ * Sistema de diseño completo basado en TailwindCSS
+ * 
+ * @version 1.0.0
+ * @author Tu Equipo
+ */
+
+/* TailwindCSS base, components y utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Importar componentes de la librería */
+@import './components/buttons.css';
+
+/* Fuentes y estilos base personalizados */
+@layer base {
+  /* Fuente principal del sistema */
+  body {
+    @apply font-greco;
+  }
+
+  /* Variables CSS personalizadas para temas futuros */
+  :root {
+    --greco-primary: theme('colors.greco.400');
+    --greco-primary-hover: theme('colors.greco.500');
+    --greco-primary-active: theme('colors.greco.600');
+  }
+}
+
+/* Utilidades personalizadas */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .transition-greco {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}

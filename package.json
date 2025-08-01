@@ -1,0 +1,35 @@
+{
+  "name": "greco-ui",
+  "version": "1.0.0",
+  "description": "Librería de componentes UI basada en TailwindCSS",
+  "main": "dist/greco-ui.css",
+  "scripts": {
+    "build": "tailwindcss -i ./src/index.css -o ./dist/greco-ui.css --watch",
+    "build:prod": "tailwindcss -i ./src/index.css -o ./dist/greco-ui.css --minify",
+    "dev": "tailwindcss -i ./src/index.css -o ./dist/greco-ui.css --watch",
+    "serve": "python -m http.server 3000",
+    "setup": "node build.js && npm run build:prod",
+    "test": "echo 'Abre examples/button.html en tu navegador para ver los componentes'"
+  },
+  "keywords": [
+    "css",
+    "ui",
+    "components",
+    "tailwindcss",
+    "design-system"
+  ],
+  "author": "Tu Equipo",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32"
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "examples/",
+    "tailwind.config.js",
+    "postcss.config.js"
+  ]
+}

@@ -1,0 +1,128 @@
+/**
+ * Greco UI - Buttons Component
+ * Botones con diseño exacto basado en las imágenes proporcionadas
+ */
+
+ @layer components {
+  /* Botón base - estilos comunes para todos los botones */
+  .btn {
+    @apply inline-flex items-center justify-center;
+    @apply px-4 py-2;
+    @apply text-btn font-bold; /* Cambiado a bold */
+    @apply rounded-btn;
+    @apply transition-colors duration-200 ease-in-out; /* Solo transición de colores */
+    @apply cursor-pointer;
+    @apply select-none;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply relative;
+    
+    /* Borde externo sólido */
+    border: solid var(--outer-border, #d4af37);
+    
+    /* Box-shadow igual que el outline que funciona */
+    box-shadow: 
+      inset 0 0 0 2px var(--inner-border, #f4e4bc),
+      2px 2px 1px 0 #111827,
+      inset -2px -2px 1px 0 #111827;
+  }
+
+  /* Botón primario - estilo basado exactamente en las imágenes */
+  .btn-primary {
+    /* Fondo fijo - NO cambia en hover */
+    background: #f9d71c; /* Amarillo dorado consistente */
+    color: #8b4513; /* Marrón para texto normal */
+    --outer-border: #d4af37;
+    --inner-border: #f4e4bc;
+  }
+
+  .btn-primary:hover {
+    /* SOLO cambia el color del texto, fondo se mantiene igual */
+    color: #d2691e; /* Naranja para texto hover */
+    /* Bordes y sombras se mantienen iguales */
+  }
+
+  .btn-primary:focus {
+    @apply ring-greco-500;
+  }
+
+  .btn-primary:active {
+    color: #a0522d; /* Texto más oscuro al hacer click */
+    /* Fondo se mantiene igual */
+  }
+
+  /* Botón secundario - variante alternativa */
+  .btn-secondary {
+    @apply bg-white;
+    color: #374151;
+    --outer-border: #d1d5db;
+    --inner-border: #f3f4f6;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-gray-50;
+    --outer-border: #9ca3af;
+    --inner-border: #e5e7eb;
+  }
+
+  .btn-secondary:focus {
+    @apply ring-gray-500;
+  }
+
+  .btn-secondary:active {
+    @apply bg-gray-100;
+  }
+
+  /* Botón outline - solo borde */
+  .btn-outline {
+    background: transparent;
+    color: #8b4513;
+    --outer-border: #d4af37;
+    --inner-border: transparent;
+  }
+
+  .btn-outline:hover {
+    background: rgba(249, 215, 28, 0.1);
+    color: #d2691e;
+    --outer-border: #b8860b;
+    --inner-border: rgba(244, 228, 188, 0.5);
+  }
+
+  .btn-outline:focus {
+    @apply ring-greco-500;
+  }
+
+  .btn-outline:active {
+    background: rgba(249, 215, 28, 0.2);
+  }
+
+  /* Tamaños de botones */
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-md {
+    @apply px-4 py-2 text-btn;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* Botón de ancho completo */
+  .btn-full {
+    @apply w-full;
+  }
+
+  /* Estado de carga */
+  .btn-loading {
+    @apply opacity-75 cursor-wait;
+  }
+
+  .btn-loading::before {
+    content: '';
+    @apply inline-block w-4 h-4 mr-2;
+    @apply border-2 border-current border-t-transparent;
+    @apply rounded-full animate-spin;
+  }
+}
